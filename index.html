@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Skies Above archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, tender: a family archive that is also a public record
+   IDEA a newspaper reading room: clippings laid out under a sky that has changed since 1961
+   PICTURE the clippings themselves, large, beside their typed text
+   COLOUR white paper, black ink, Gagarin's "light blue" #2f6fd6 as the one accent; night: deep ink
+   TYPE Oswald (the Herald's condensed headlines) + Source Serif 4
+   LAYOUT title band, then search over a grid of clippings, then two full articles with clipping left, text right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#141414,#ece9e2);--mute:light-dark(#5b5f66,#a3a8b3);--line:light-dark(#dcdcd8,#2a3142);--blue:light-dark(#2f6fd6,#7fb0ff);--card:light-dark(#f5f5f2,#171e2d);--tag:light-dark(#e6eefb,#1d2a45)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:21px;font-weight:500}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--ink);color:var(--bg)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.top p{margin:.6em 0 0;max-width:62ch}
+.draft{display:inline-block;margin-bottom:14px;padding:4px 10px;border:1px solid currentColor;border-radius:4px;font:500 14px/1.4 Oswald,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats div{border-top:2px solid var(--blue);padding-top:8px}
+.stats b{display:block;font:600 clamp(30px,4vw,44px)/1 Oswald,sans-serif}
+.stats span{font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+input[type=search]{flex:1 1 260px;font:16px "Source Serif 4",serif;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=search]:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button.chip{font:500 15px Oswald,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{font-size:15px;color:var(--mute);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:var(--card);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;background:#ddd}
+.card .tx{padding:10px 12px 14px}
+.card h3{font-size:18px}
+.meta{font-size:14px;color:var(--mute);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tags span{font:500 13px Oswald,sans-serif;background:var(--tag);padding:2px 8px;border-radius:10px}
+.done{color:var(--blue);font:600 14px Oswald,sans-serif;margin-top:8px}
+.card a{text-decoration:none;color:inherit}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+article{border-top:1px solid var(--line)}
+.art{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.clip{position:sticky;top:16px}
+.clip img{width:100%;border-radius:4px;display:block}
+.clip figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.kicker{font:500 16px Oswald,sans-serif;color:var(--blue)}
+.byline{font-size:15px;color:var(--mute);margin:8px 0 18px}
+.text p{margin:0 0 .9em;max-width:68ch}
+.text h4{font:600 19px Oswald,sans-serif;margin:1.3em 0 .4em}
+.gap{color:var(--mute);font-style:italic}
+.lede{font-weight:600}
+.unsure{background:light-dark(#fff1b8,#4a3f10);padding:0 2px}
+.then{margin-top:30px}
+.then table{width:100%;border-collapse:collapse;font-size:16px}
+.then th{text-align:left;font:500 15px Oswald,sans-serif;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+.then td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 10px 10px 0}
+.then td:first-child{font-style:italic;width:34%}
+.v{white-space:nowrap;font:600 14px Oswald,sans-serif;padding:2px 8px;border-radius:10px;background:var(--tag)}
+.v.yes{background:var(--blue);color:#fff}
+.qs{margin-top:28px;background:var(--card);border-radius:6px;padding:18px 22px}
+.qs ol{margin:.5em 0 0;padding-left:1.3em}
+.qs li{margin-bottom:.5em}
+.notes{background:var(--card)}
+.notes ul{max-width:80ch;padding-left:1.2em}
+.notes li{margin-bottom:.5em}
+small.src{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.top .wrap,.art{grid-template-columns:minmax(0,1fr)}.clip{position:static;max-width:520px}}
+@media(max-width:600px){.then thead{display:none}.then tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.then td{border:0;padding:3px 0;width:auto!important}.then td::before{content:attr(data-l);display:block;font:500 13px Oswald,sans-serif;color:var(--mute);font-style:normal}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<div>
+<span class="draft">Private draft. Not published or shared.</span>
+<h1>The skies above: S.&nbsp;L.&nbsp;Dickson's space writing, 1961 to 1963</h1>
+<p>Newspaper columns written from Carter Observatory, Wellington, for the Taranaki Herald, kept in a family scrapbook. They were written in the first years of human spaceflight, before anyone had walked on the Moon. Each article is kept here as it was printed, set beside what happened next and the questions it raises today.</p>
+</div>
+<div class="stats">
+<div><b>27</b><span>scrapbook pages photographed</span></div>
+<div><b id="nArt">0</b><span>articles found on them</span></div>
+<div><b>2</b><span>typed up in this sample</span></div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band" aria-label="Browse the scrapbook">
+<div class="wrap">
+<h2 style="margin-bottom:18px">Browse the scrapbook</h2>
+<div class="tools">
+<input type="search" id="q" placeholder="Search headlines, topics, years" aria-label="Search">
+<div class="chips" id="chips"></div>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+<p style="font-size:14px;color:var(--mute);margin-top:18px">Headlines were read from the photos. Dates with a question mark are my reading of handwriting in the scrapbook and need checking. Untyped articles are searchable by headline and topic only, for now.</p>
+</div>
+</section>
+
+<article class="band" id="routines">
+<div class="wrap art">
+<figure class="clip" style="margin:0"><img src="images/full26.jpg" alt="Scrapbook clipping: Strange routines living in the sky, with an artist's impression of a satellite above Earth"><figcaption>Taranaki Herald, 17 April 1961, leader page. Handwritten note: "Leader page, background".</figcaption></figure>
+<div>
+<div class="kicker">Five days after Gagarin</div>
+<h2>Strange routines living in the sky</h2>
+<p class="byline">Specially written for the Taranaki Herald by S. L. Dickson, Carter Observatory, Wellington</p>
+<div class="text">
+<p class="lede">For the first time a man has gazed upon the Earth's globe from "out there," above the atmosphere. For the first time a man has seen the colour of our planet as it looks from space: light blue. But Russia's Major Gagarin is only the first of many men to whom the strange scenery visible from an artificial satellite will become commonplace.</p>
+<p>What will it be like living on an artificial satellite? We are used to living our lives secure in the knowledge that there is firm ground beneath our feet, with the sky far above. But what happens when you are living in the sky?</p>
+<p>Now that a human being has successfully orbited the Earth, it seems only a matter of time before satellites manned for long periods are developed. The men who will live in them will find that day and night will alternate, just as on Earth.</p>
+<p>"Daily" routine on satellites will take some getting used to, however, for man-made moons can orbit the Earth as much as 16 times in 24 hours. Thus there are just as many "days" and "nights" for satellites as the number of their revolutions round the Earth.</p>
+<p>Major Gagarin's satellite orbited the Earth in 89.1 minutes. Had he stayed on board for a full Earth day, he would have experienced 16 satellite days and nights. Daytime on his satellite, 109 to 187 miles above the Earth's surface, would have lasted less than an hour.</p>
+<p>As on Earth, there is twilight on a satellite. But the cause of this twilight is very different to the cause of the twilight we know.</p>
+<h4>Earth's shadow</h4>
+<p>Earth's twilight is caused by the scattering of light in the air's upper layers. A satellite's twilight is caused by the passing of the satellite through the outer part of the Earth's shadow, the "penumbra." For a satellite is a heavenly body like the moon, which is dimmed when it passes through the penumbra of our planet before being eclipsed.</p>
+<p>For this reason night on a satellite is a kind of eclipse. A satellite night is always shorter than day. It occurs when the satellite enters the "umbra," the dark central portion of the shadow, which covers only a small part of its orbit.</p>
+<p>Satellites too have seasons, with changes in the length of night and day. The time spent by an artificial satellite in the Earth's shadow varies, and "winter" occurs when nights are longest, and "summer" when days are longest.</p>
+<h4>Viewpoint</h4>
+<p>Stargazing from a satellite is possible in considerably better conditions than on Earth. From a satellite all the constellations are visible during each revolution round the Earth. From the Earth's surface it is impossible to see all the stars from the same place. In New Zealand, for example, we cannot see the north polar stars, and the south polar stars are not visible from England.</p>
+<p>Major Gagarin remarked about the blackness of the sky as seen from a satellite. This is because there is virtually no atmosphere to scatter sunlight. The stars do not twinkle, and can be seen in daytime if eyes are shielded from the sun.</p>
+<p>A satellite observer would have an excellent platform for studying the Earth. To him Earth would appear to revolve around the satellite, speeding up and slowing down as the satellite's speed and distance from Earth varied. The apparent size of the Earth would continuously vary, unless the satellite had a circular orbit.</p>
+<p>Using 15 power binoculars, an astronaut could see objects on Earth only a few feet across. From an artificial satellite it would be possible to easily map photographically Earth's remote areas. Less than 10 per cent. of the Earth's land surface is accurately mapped at present.</p>
+<p>Astronauts could conceivably perform tasks ranging from noting icebergs and forest fires to tracking cloud and storm movements.</p>
+<h4>Weightlessness</h4>
+<p>Unless artificial "gravity" is produced in the satellite, an astronaut has to get used to weightlessness, as Major Gagarin did. By rotating the satellite, however, artificial gravity can be created. A spinning satellite, by using centrifugal force, would give astronauts the sensation of weight.</p>
+<p>This would mean, however, that the stars would seem to be revolving round the satellite at tremendous speed.</p>
+<p>Temperature on a satellite can be kept normal by using the Sun. Airless space has no temperature, and a body absorbs heat from the Sun's rays until the amount of heat absorbed equals the amount of heat radiated out again into space. Thereafter the temperature level is in equilibrium. Constant temperature throughout a satellite can be maintained by rapid rotation, so that one side is not in shadow for a long period.</p>
+<p>Astronauts in an interplanetary spaceship would live in similar conditions, but days, nights and seasons would not occur in the same way. From far out in space they would see the Earth as a lovely blue star, as it must look now from the Russian rocket coasting towards Venus.</p>
+<h4>Breaking free</h4>
+<p>It does not take a great deal more effort to break entirely free from the Earth than to orbit it. A satellite needs a speed of 18,000 miles per hour to attain a circular orbit round the Earth. A rocket with a speed of 25,000 miles per hour can break free from the Earth's gravitational pull.</p>
+<p>And what is the point of all this? Now that man has finally travelled into space, is there any use in carrying on further?</p>
+<p>One of the rocket pioneers, German scientist Hermann Oberth, answered this question in his book "Man Into Space" (1957). He wrote:</p>
+<p>"For those who have never known the relentless urge to explore and discover, there is no answer. For those who have felt this urge, the answer is self evident. For the latter there is no solution but to investigate every possible means of gaining knowledge of the universe. This is the goal: To make available for life every place where life is possible; to make inhabitable all worlds as yet uninhabitable, and all life purposeful."</p>
+<p class="gap">Picture caption: An artist's impression of an American satellite, specially designed for re-entering the Earth's atmosphere, orbiting our planet. This is the kind of view Major Gagarin must have had during his space flight.</p>
+</div>
+
+<div class="then">
+<h3>Then and now</h3>
+<table>
+<thead><tr><th>He wrote, April 1961</th><th>What happened</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td data-l="He wrote">Satellites "manned for long periods" are only a matter of time.</td><td data-l="What happened">Salyut 1 (1971), Skylab, Mir, and the International Space Station, crewed without a break since November 2000.</td><td data-l="Verdict"><span class="v yes">Came true</span></td></tr>
+<tr><td data-l="He wrote">Astronauts will see 16 "days" and "nights" in 24 hours.</td><td data-l="What happened">ISS crews see about 16 sunrises and sunsets a day, and live on a fixed clock (GMT) to cope.</td><td data-l="Verdict"><span class="v yes">Came true</span></td></tr>
+<tr><td data-l="He wrote">Mapping remote areas from orbit, tracking icebergs, fires, cloud and storms.</td><td data-l="What happened">Landsat began mapping the planet in 1972. Weather and fire satellites now do this all day, mostly with no crew.</td><td data-l="Verdict"><span class="v yes">Came true</span> <span class="v">but by robots</span></td></tr>
+<tr><td data-l="He wrote">Earth seen from deep space as "a lovely blue star".</td><td data-l="What happened">The Blue Marble photo from Apollo 17 (1972) and Voyager's Pale Blue Dot (1990).</td><td data-l="Verdict"><span class="v yes">Came true</span></td></tr>
+<tr><td data-l="He wrote">Spinning stations to create artificial gravity.</td><td data-l="What happened">Still not built. Crews live weightless and exercise about two hours a day to protect bone and muscle.</td><td data-l="Verdict"><span class="v">Not yet</span></td></tr>
+</tbody>
+</table>
+<small class="src">"Russian rocket coasting towards Venus" is Venera 1, launched 12 February 1961, which lost contact on the way. Facts in this table are from general reference and still need sources added before anything goes public.</small>
+</div>
+
+<div class="qs">
+<h3>Questions for today</h3>
+<ol>
+<li>Oberth's answer to "why go?" was to make every world habitable. Do we still believe that, or do we now go to space mainly to look back at Earth?</li>
+<li>He imagined astronauts at windows spotting fires and storms. Satellites do it now with no one aboard. What is a human in space for?</li>
+<li>In 1961 less than a tenth of the land was accurately mapped. Now everything is. What did we gain, and what did we lose?</li>
+</ol>
+</div>
+</div>
+</div>
+</article>
+
+<article class="band" id="crowded">
+<div class="wrap art">
+<figure class="clip" style="margin:0"><img src="images/full21.jpg" alt="Scrapbook clipping: Are the heavens becoming crowded? with a photo of the Pioneer V space probe"><figcaption>Taranaki Herald, 8 September 1961. Photo: the Pioneer V probe, its paddles covered in 8000 solar cells.</figcaption></figure>
+<div>
+<div class="kicker">The man-made moons</div>
+<h2>Are the heavens becoming crowded?</h2>
+<p class="byline">By S. L. Dickson, Carter Observatory, Wellington</p>
+<div class="text">
+<p class="lede">For the first time in history, our planet has more than 100 moons: 113 artificial and one natural. The century first came up with the launching of the American Tiros III and Midas III satellites in July, and subsequent American launchings have kept the total above the century mark. The Americans made the biggest single contribution towards hitting up this impressive score when they orbited no less than 52 objects (most of them parts of a rocket engine which broke up in space) on June 29.</p>
+<p>The total counts only objects still in space, and does not include the Russian spaceship Vostok II, which of necessity, for the sake of Major Titov, returned to Earth after only a day in orbit. ("De-orbited" in the ugly rocketeers' vocabulary.) Most of Russia's heavy sputniks, launched as practice shots for sending a man into space, have been comparatively shortlived.</p>
+<p>The result is that the Americans are way ahead of the Russians as far as the scoreboard of objects in space is concerned. At the time of writing, 110 of the objects known to be in orbit around the Earth are American and only three are Russian. In addition, the United States and Russia have each got two artificial planets in orbits round the Sun.</p>
+<p>With such a glut of satellites on the orbital market, satellite tracking is obviously becoming a complex business. And for every one of the satellites, rocket bodies and assorted metal objects whirling happily above our heads all day, orbital data has been worked out. The period of revolution and distance from Earth of each object has been computed. The layman could perhaps be forgiven for suspecting that this satellite business has gone a little too far! Not surprisingly, at least four objects have become "lost", their positions uncertain.</p>
+<h4>Broke up</h4>
+<p>It is quite common for more than one object to remain in orbit after a satellite launching. Usually the objects are the satellite proper and the final stage of its rocket launcher. Orbiting with the bright balloon satellite Echo I, for example, are a rocket body and three metal objects.</p>
+<p>The recent scattering of 52 objects in an orbit inclined 66.78 degrees to the equator is unprecedented, however. Two of these objects were meant to be there: the Transit 4A and the combined Injun-Greb satellites. The latter was supposed to split in two, but failed to do so. The final stage booster engine which pushed them into orbit remedied this deficiency by breaking up into 50 parts!</p>
+<p>With this sudden proliferation of satellites, another problem is looming in the satellite world. Each successful launching of an object or objects into orbit is designated by the year of launching followed by a letter of the Greek alphabet. Thus the first satellite of 1961 was officially known as 1961 Alpha One. Other objects placed in orbit at the same time are simply given numbers.</p>
+<h4>Numbers</h4>
+<p>But the Greek alphabet has 24 letters, and with four months still to go in 1961, 23 of the letters have already been used. This year is the first of the space age in which the entire Greek alphabet is being used up. The 52 objects orbited together all bear the letter Omicron, which is the 15th letter of the Greek alphabet. Thus they are designated 1961 Omicron Nos. 1 to 52.</p>
+<p>Despite the vast number of satellites, however, very few of them are naked-eye objects. Only Echo I at present is easily seen with the naked eye, though there are a few other faint satellites. While making a casual observation of Echo passing over Wellington on June 29, for example, I saw the satellite cross paths with the faint polar orbit Discoverer XX about 80 degrees above the north-east horizon. The satellites passed very close to each other, an infrequent event considering the <span class="gap">[the clipping is folded or cut here; some text is missing]</span></p>
+<p><span class="gap">[...]</span> had completed 14,200 revolutions. Two other 1958 satellites, veterans of the space age, are left: Vanguard One and its rocket, both expected to last for 100 years.</p>
+<p>The artificial planets revolving about the Sun are Lunik One (U.S.S.R., launched January 2, 1959); Pioneer IV (U.S.A., March 3, 1959); Pioneer V (U.S.A., March 11, 1960); and the Venus probe (U.S.S.R., February 12, 1961).</p>
+<p>Man is planning to tamper with the sky in still more novel ways, however. A proposed project causing much controversy among astronomers at present is "Project West Ford," which involves placing in orbit around the Earth a belt of millions of tiny metallic needles for use in long distance radio communication. The belt would appear as a very faint, narrow, luminous streak spanning the sky: a miniature milky way. The needles, altogether weighing 75 pounds, would be sent into space in a satellite, and would spread completely round the Earth after a month. The existence of such belts could interfere with both radio and optical astronomical observations.</p>
+<h4>Discovery</h4>
+<p>The Earth's natural satellite, the Moon, is thus becoming sadly outnumbered. But one recent astronomical observation may have shown that the Earth has more natural satellites than previously suspected. A Polish astronomer from Krakow Observatory claims the discovery of two faint cloud-like objects circling the Earth at the same distance as the moon. Details of the nature of the objects are not yet available. Perhaps nature is retaliating against man's rude invasion of space!</p>
+<p>What has happened so far in the space age, however, is just the beginning, only the introduction to the marvels which are to come. It is estimated that by 1970 between 2000 and 5000 objects will have been <span class="gap">[the clipping ends here]</span></p>
+</div>
+
+<div class="then">
+<h3>Then and now</h3>
+<table>
+<thead><tr><th>He wrote, September 1961</th><th>What happened</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td data-l="He wrote">113 objects in orbit; tracking them "a complex business"; four already "lost".</td><td data-l="What happened">ESA now tracks about 47,500 objects, and estimates 1.5 million pieces of debris between 1 and 10 cm. Space traffic is a field of its own.</td><td data-l="Verdict"><span class="v yes">Came true, at scale</span></td></tr>
+<tr><td data-l="He wrote">A rocket stage breaking into 50 parts is "unprecedented".</td><td data-l="What happened">Break-ups are now the main source of space debris.</td><td data-l="Verdict"><span class="v yes">Came true</span></td></tr>
+<tr><td data-l="He wrote">Project West Ford's needles "could interfere with both radio and optical astronomical observations."</td><td data-l="What happened">Launched 1961 (failed) and May 1963. Astronomers protested worldwide, and it led to the consultation rule in the 1967 Outer Space Treaty. Clumps of needles are still in orbit. Today astronomers raise the same worry about satellite megaconstellations. He followed it up in 1963 (see "Those millions of tiny wires in space" above).</td><td data-l="Verdict"><span class="v yes">Came true</span></td></tr>
+<tr><td data-l="He wrote">Vanguard One "expected to last for 100 years".</td><td data-l="What happened">Still in orbit, the oldest human-made object up there, now expected to stay for centuries.</td><td data-l="Verdict"><span class="v yes">Outlasting him</span></td></tr>
+<tr><td data-l="He wrote">A Krakow astronomer's two faint clouds circling Earth at the Moon's distance.</td><td data-l="What happened">The Kordylewski clouds. Hungarian astronomers reported confirming them in 2018, though some still debate it.</td><td data-l="Verdict"><span class="v">Probably true</span></td></tr>
+</tbody>
+</table>
+<small class="src">Sources: <a href="https://sdup.esoc.esa.int/discosweb/statistics/">ESA space environment statistics</a> (updated 17 Nov 2026); <a href="https://en.wikipedia.org/wiki/Project_West_Ford">Project West Ford</a>; <a href="https://ras.ac.uk/news-and-press/research-highlights/earths-dust-cloud-satellites-confirmed">Royal Astronomical Society on the Kordylewski clouds</a>.</small>
+</div>
+
+<div class="qs">
+<h3>Questions for today</h3>
+<ol>
+<li>In 1961 a crowded sky meant 113 objects, and he could stand in Wellington and watch two of them cross. Who decides how much of the night sky we fill now?</li>
+<li>He joked that nature was "retaliating against man's rude invasion of space". Is space an environment we can damage, like the sea?</li>
+<li>He counted American and Russian objects like a scoreboard. Whose names would be on that scoreboard today, and does New Zealand belong on it?</li>
+</ol>
+</div>
+</div>
+</div>
+</article>
+
+<section class="band notes" aria-label="Notes on this draft">
+<div class="wrap">
+<h2>About this draft</h2>
+<ul>
+<li>Typed from Anna's phone photos. Words I couldn't read with certainty are marked, and missing text is shown in grey brackets. Each needs checking against the paper original.</li>
+<li>Several columns are headed "The skies above" and signed "Galileo". I'm guessing that was his pen name for the weekly column. To confirm.</li>
+<li>Copyright in the Herald articles may belong to the paper's successor. Check before this goes public.</li>
+<li>This file is private to the project. Nothing here has been published or shared.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<script>
+{
+const A=[
+["p00","The sky provides shortlived sensations","1962 April 30?",["meteors","sky watching"]],
+["p01","Tomorrow is year's shortest day","1962 June 21?",["seasons","sky watching"]],
+["p02","Space travel will aid comet research","1962 April 6?",["comets","spaceflight"]],
+["p03","Manmade star that invades Europe's homes","1962?",["satellites","television"]],
+["p04","Those millions of tiny wires in space","1963 June 5?",["satellites","space debris","radio astronomy"]],
+["p05","What lies ahead for man in space?","Undated",["spaceflight","future"],"The skies above, by \"Galileo\""],
+["p06","Space travel: why grumble about its cost?","Undated",["spaceflight","cost"]],
+["p06","Eclipse of sun may cause primitive fear","Undated",["eclipses","culture"]],
+["p07","Our sun conserves its atomic material","1963 January 9?",["the Sun"]],
+["p08","Life on Mars will be rugged","1962 November 13?",["Mars","life beyond Earth"]],
+["p09","The Sun as seen in different light","1962 June 5?",["the Sun"]],
+["p10","Nature's \"superbombs\": was one the Christmas star?","December 1962?",["stars","culture"]],
+["p11","Way out where the earth becomes invisible","November 1961?",["planets","spaceflight"]],
+["p12","New comet can be seen to the south","Undated",["comets","sky watching"]],
+["p13","New Plymouth's close links with Wellington observatory","Undated",["Carter Observatory","Taranaki"]],
+["p14","Of spaceships, the moon and many wondrous things","Undated",["spaceflight","the Moon"]],
+["p15","Twins in the southern sky","1962 August 13?",["stars","sky watching"]],
+["p16","Will spacemen find life on Venus?","Undated",["Venus","life beyond Earth"]],
+["p17","Closest planets are bright tonight","Undated",["planets","sky watching"],"The skies above"],
+["p17","The sky is dressed in holiday garb","December 1961?",["sky watching"],"The skies above, by \"Galileo\""],
+["p18","The moon is not so romantic now","Undated",["the Moon","culture"]],
+["p19","Beginning or no beginning?","1961?",["cosmology"],"The skies above"],
+["p19","The planet you can see in daylight","6 March 1961?",["Venus","sky watching"],"The skies above"],
+["p20","Dim view of things on Uranus","1961?",["planets"],"The skies above"],
+["p20","Dawn meeting for celestial giants","1961?",["planets","sky watching"],"The skies above"],
+["p21","Are the heavens becoming crowded?","8 September 1961",["satellites","space debris","radio astronomy"],"","crowded"],
+["p22","Who put the earth in orbit?","Undated",["cosmology","history of science"],"The skies above"],
+["p23","We are ... space (headline partly hidden)","August 1961?",["spaceflight"]],
+["p24","Neglected Mercury seeks public eye","11 March 1961?",["planets"],"The skies above"],
+["p25","Slanting sunlight and Taranaki weather","March 1961?",["seasons","Taranaki"],"The skies above"],
+["p26","Strange routines living in the sky","17 April 1961",["spaceflight","living in space","Earth from space"],"","routines"]
+];
+const IM={"p19": "images/p19.jpg", "p17": "images/p17.jpg", "p05": "images/p05.jpg", "p01": "images/p01.jpg", "p14": "images/p14.jpg", "p03": "images/p03.jpg", "p15": "images/p15.jpg", "p13": "images/p13.jpg", "p21": "images/p21.jpg", "p10": "images/p10.jpg", "p11": "images/p11.jpg", "p26": "images/p26.jpg", "p04": "images/p04.jpg", "p06": "images/p06.jpg", "p20": "images/p20.jpg", "p12": "images/p12.jpg", "p16": "images/p16.jpg", "p02": "images/p02.jpg", "p09": "images/p09.jpg", "p08": "images/p08.jpg", "p22": "images/p22.jpg", "p18": "images/p18.jpg", "p07": "images/p07.jpg", "p24": "images/p24.jpg", "p25": "images/p25.jpg", "p00": "images/p00.jpg", "p23": "images/p23.jpg"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yr=d=>(d.match(/19\d\d/)||["Undated"])[0];
+const years=["All","1961","1962","1963","Undated","Typed up"];
+let f="All";
+const g=document.getElementById("grid"),q=document.getElementById("q"),cnt=document.getElementById("count"),ch=document.getElementById("chips");
+document.getElementById("nArt").textContent=A.length;
+ch.innerHTML=years.map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${y==="All"}">${y}</button>`).join("");
+const draw=()=>{
+ const t=q.value.trim().toLowerCase();
+ const r=A.filter(a=>{
+  if(f==="Typed up"&&!a[5])return false;
+  if(f!=="All"&&f!=="Typed up"&&yr(a[2])!==f)return false;
+  return !t||[a[1],a[2],a[3].join(" "),a[4]||""].join(" ").toLowerCase().includes(t);
+ });
+ cnt.textContent=r.length+" of "+A.length+" articles";
+ g.innerHTML=r.length?r.map(a=>{
+  const inner=`<img loading="lazy" src="${IM[a[0]]}" alt="Scrapbook page with the clipping ${esc(a[1])}"><div class="tx"><h3>${esc(a[1])}</h3><div class="meta">${esc(a[2])}${a[4]?" · "+esc(a[4]):""}</div><div class="tags">${a[3].map(x=>`<span>${esc(x)}</span>`).join("")}</div>${a[5]?'<div class="done">Typed up: read it below</div>':""}</div>`;
+  return `<div class="card">${a[5]?`<a href="#${a[5]}">${inner}</a>`:inner}</div>`;
+ }).join(""):'<div class="empty">No articles match. Try another word.</div>';
+};
+ch.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.y;ch.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw();});
+q.addEventListener("input",draw);
+draw();
+}
+</script>
+</body>
+</html>
